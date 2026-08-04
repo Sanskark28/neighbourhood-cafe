@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ---- Neighbourhood design tokens ---- */
+  --color-paper: #F7F3EC;
+  --color-paper-dim: #EEE6D8;
+  --color-cream: #FFFDF9;
+  --color-ink: #2B2320;
+  --color-ink-soft: #5B4F47;
+  --color-espresso: #2A1B17;
+  --color-espresso-soft: #3F2A24;
+  --color-clay: #BD5F3B;
+  --color-clay-soft: #D98862;
+  --color-clay-deep: #8F4128;
+  --color-sage: #6E8B74;
+  --color-sage-soft: #92AC96;
+  --color-gold: #AD8A54;
+
+  --font-display: "Playfair Display", "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 2px 10px -2px rgb(42 27 23 / 0.06), 0 10px 30px -8px rgb(42 27 23 / 0.10);
+  --shadow-lift: 0 8px 24px -6px rgb(42 27 23 / 0.14), 0 24px 60px -12px rgb(42 27 23 / 0.18);
+
+  --animate-steam: steam 4s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes steam {
+    0%   { transform: translateY(0) scaleX(1); opacity: 0; }
+    15%  { opacity: 0.55; }
+    50%  { transform: translateY(-26px) scaleX(1.15); opacity: 0.3; }
+    100% { transform: translateY(-52px) scaleX(0.9); opacity: 0; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 rgb(189 95 59 / 0.35); }
+    100% { box-shadow: 0 0 0 14px rgb(189 95 59 / 0); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.dark body {
+  background-color: var(--color-espresso);
+  color: #F3EAE1;
+}
+
+::selection {
+  background-color: var(--color-clay);
+  color: white;
+}
+
+/* Signature texture: a faint hand-drawn "neighbourhood map" grid of streets + dots,
+   used sparingly behind hero / section dividers instead of a generic gradient blob. */
+.map-texture {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(42 27 23 / 0.14) 1px, transparent 0),
+    linear-gradient(rgb(42 27 23 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(42 27 23 / 0.05) 1px, transparent 1px);
+  background-size: 28px 28px, 84px 84px, 84px 84px;
+}
+.dark .map-texture {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(243 234 225 / 0.10) 1px, transparent 0),
+    linear-gradient(rgb(243 234 225 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(243 234 225 / 0.04) 1px, transparent 1px);
+  background-size: 28px 28px, 84px 84px, 84px 84px;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.glass {
+  background: rgb(255 253 249 / 0.6);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.4);
+}
+.dark .glass {
+  background: rgb(42 27 23 / 0.55);
+  border: 1px solid rgb(243 234 225 / 0.08);
+}
+
+.text-balance { text-wrap: balance; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(42 27 23 / 0.18); border-radius: 999px; }
+.dark ::-webkit-scrollbar-thumb { background: rgb(243 234 225 / 0.18); }
